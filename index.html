@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Obstacle Prediction</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="arcade-shell">
+      <!-- MAIN MENU / TITLE SCREEN -->
+      <section id="screen-menu" class="screen menu-screen is-active" aria-label="Main menu">
+        <div class="menu-road-backdrop" aria-hidden="true">
+          <div class="menu-lane-line menu-lane-left"></div>
+          <div class="menu-lane-line menu-lane-right"></div>
+        </div>
+
+        <div class="menu-content">
+          <header class="menu-hero">
+            <p class="eyebrow">ARCADE RACING &amp; HAZARD PREDICTION</p>
+            <h1 class="menu-title">OBSTACLE PREDICTION</h1>
+            <p class="menu-subtitle">Read the neon warnings. Predict the hazard. Hold the safe lane.</p>
+          </header>
+
+          <div class="menu-showcase" aria-hidden="true">
+            <div class="menu-warning-badge warning-pulse">
+              <span class="warning-triangle">&#9888;</span>
+              <span class="warning-label">WARNING</span>
+            </div>
+
+            <svg
+              class="menu-car-illustration"
+              viewBox="0 0 80 120"
+              width="76"
+              height="114"
+              role="img"
+              aria-label="Player racing car illustration"
+            >
+              <rect x="7" y="18" width="9" height="24" rx="4" fill="#090d16" />
+              <rect x="64" y="18" width="9" height="24" rx="4" fill="#090d16" />
+              <rect x="7" y="76" width="9" height="24" rx="4" fill="#090d16" />
+              <rect x="64" y="76" width="9" height="24" rx="4" fill="#090d16" />
+              <rect x="14" y="8" width="52" height="100" rx="18" fill="#00c8ff" />
+              <rect x="36" y="10" width="8" height="92" rx="3" fill="#f5f9ff" />
+              <rect x="22" y="34" width="36" height="44" rx="10" fill="#0a1220" />
+              <polygon points="24,38 56,38 52,54 28,54" fill="#102342" />
+              <rect x="18" y="100" width="44" height="8" rx="4" fill="#09111f" />
+              <rect x="20" y="11" width="10" height="6" rx="2" fill="#fff6cc" />
+              <rect x="50" y="11" width="10" height="6" rx="2" fill="#fff6cc" />
+            </svg>
+
+            <div class="menu-warning-badge warning-pulse warning-delay">
+              <span class="warning-triangle">&#9888;</span>
+              <span class="warning-label">HAZARD</span>
+            </div>
+          </div>
+
+          <nav class="menu-actions" aria-label="Main menu navigation">
+            <button id="btn-play" type="button" class="menu-btn menu-btn-primary">PLAY</button>
+            <button id="btn-levels" type="button" class="menu-btn">LEVEL SELECTION</button>
+            <button id="btn-instructions" type="button" class="menu-btn">HOW TO PLAY</button>
+            <button id="btn-settings" type="button" class="menu-btn">SETTINGS</button>
+            <button id="btn-sound-toggle" type="button" class="menu-btn menu-btn-sound">
+              SOUND: ON
+            </button>
+          </nav>
+        </div>
+      </section>
+
+      <!-- LEVEL SELECTION SCREEN -->
+      <section
+        id="screen-levels"
+        class="screen sub-screen"
+        aria-label="Level selection"
+        hidden
+      >
+        <header class="sub-header">
+          <p class="eyebrow">CIRCUIT OVERVIEW</p>
+          <h2>LEVEL SELECTION</h2>
+          <p id="campaign-status" class="campaign-status">PROGRESS: 0 / 5 LEVELS COMPLETED</p>
+        </header>
+
+        <div class="level-grid">
+          <article id="card-level-1" class="level-card level-card-ready">
+            <span class="level-num">LEVEL 1</span>
+            <strong>Prediction Training</strong>
+            <span id="level-1-status" class="level-tag">UNLOCKED — READY</span>
+          </article>
+          <article id="card-level-2" class="level-card level-card-locked">
+            <span class="level-num">LEVEL 2</span>
+            <strong>Basic Prediction Challenge</strong>
+            <span id="level-2-status" class="level-tag">LOCKED (COMPLETE LEVEL 1)</span>
+          </article>
+          <article id="card-level-3" class="level-card level-card-locked">
+            <span class="level-num">LEVEL 3</span>
+            <strong>Multiple Hazard Challenge</strong>
+            <span id="level-3-status" class="level-tag">LOCKED (COMPLETE LEVEL 2)</span>
+          </article>
+          <article id="card-level-4" class="level-card level-card-locked">
+            <span class="level-num">LEVEL 4</span>
+            <strong>Advanced Prediction</strong>
+            <span id="level-4-status" class="level-tag">LOCKED (COMPLETE LEVEL 3)</span>
+          </article>
+          <article id="card-level-5" class="level-card level-card-locked">
+            <span class="level-num">LEVEL 5</span>
+            <strong>Final Prediction Challenge</strong>
+            <span id="level-5-status" class="level-tag">LOCKED (COMPLETE LEVEL 4)</span>
+          </article>
+        </div>
+
+        <div class="sub-actions level-launch-actions">
+          <button id="btn-levels-play" type="button" class="menu-btn menu-btn-primary">
+            LAUNCH LEVEL 1
+          </button>
+          <button id="btn-levels-play-2" type="button" class="menu-btn" disabled>
+            LEVEL 2 LOCKED
+          </button>
+          <button id="btn-levels-play-3" type="button" class="menu-btn" disabled>
+            LEVEL 3 LOCKED
+          </button>
+          <button id="btn-levels-play-4" type="button" class="menu-btn" disabled>
+            LEVEL 4 LOCKED
+          </button>
+          <button id="btn-levels-play-5" type="button" class="menu-btn" disabled>
+            LEVEL 5 LOCKED
+          </button>
+          <button id="btn-levels-back" type="button" class="menu-btn">BACK TO MENU</button>
+        </div>
+      </section>
+
+      <!-- HOW TO PLAY / INSTRUCTIONS SCREEN -->
+      <section
+        id="screen-instructions"
+        class="screen sub-screen"
+        aria-label="How to play"
+        hidden
+      >
+        <header class="sub-header">
+          <p class="eyebrow">PREDICTION BRIEFING</p>
+          <h2>HOW TO PLAY</h2>
+        </header>
+
+        <ol class="instruction-list">
+          <li>
+            <strong>1. Observe Neon Warnings</strong>
+            <p>
+              Warning triangles, countdown rings, and flashing arrows appear in one or two lanes
+              before hidden hazards emerge.
+            </p>
+          </li>
+          <li>
+            <strong>2. Predict &amp; Switch to a Safe Lane</strong>
+            <p>
+              Move before the countdown ends using <code>Arrow Left / Right</code>,
+              <code>A / D</code>, or the mobile touch buttons.
+            </p>
+          </li>
+          <li>
+            <strong>3. Build Streaks &amp; Protect Lives</strong>
+            <p>
+              Safe predictions earn +100 points plus streak bonuses. Colliding with a revealed
+              obstacle costs 1 of your 3 lives.
+            </p>
+          </li>
+        </ol>
+
+        <div class="sub-actions">
+          <button id="btn-instructions-back" type="button" class="menu-btn">BACK TO MENU</button>
+        </div>
+      </section>
+
+      <!-- SETTINGS SCREEN -->
+      <section id="screen-settings" class="screen sub-screen" aria-label="Settings" hidden>
+        <header class="sub-header">
+          <p class="eyebrow">SYSTEM PREFERENCES</p>
+          <h2>SETTINGS</h2>
+        </header>
+
+        <div class="settings-list">
+          <div class="setting-row">
+            <div>
+              <strong>Background Music</strong>
+              <p>Toggle synthwave arcade racing music loop.</p>
+            </div>
+            <button id="setting-music-toggle" type="button" class="menu-btn setting-toggle">
+              MUSIC: ON
+            </button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Sound Effects</strong>
+              <p>Toggle warning alerts, obstacle cues, and collision audio.</p>
+            </div>
+            <button id="setting-sound-toggle" type="button" class="menu-btn setting-toggle">
+              SOUND: ON
+            </button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>Visual Lighting Effects</strong>
+              <p>Enable road speed lines, flashes, and particle bursts.</p>
+            </div>
+            <button id="setting-effects-toggle" type="button" class="menu-btn setting-toggle">
+              VISUAL EFFECTS: ON
+            </button>
+          </div>
+        </div>
+
+        <div class="sub-actions">
+          <button id="btn-settings-back" type="button" class="menu-btn">BACK TO MENU</button>
+        </div>
+      </section>
+
+      <!-- GAMEPLAY SCREEN -->
+      <section id="screen-game" class="screen game-screen" aria-label="Gameplay" hidden>
+        <header class="game-header">
+          <div class="title-block">
+            <p class="eyebrow">ARCADE RACING &amp; HAZARD PREDICTION</p>
+            <h1>OBSTACLE PREDICTION</h1>
+          </div>
+          <div class="header-actions">
+            <span id="hud-status" class="status-badge">PLAYING</span>
+            <button id="btn-next-level" type="button" class="hud-action-btn" hidden>
+              NEXT: LEVEL 2
+            </button>
+            <button id="btn-pause" type="button" class="hud-action-btn">PAUSE</button>
+            <button id="btn-restart" type="button" class="hud-action-btn">RESTART</button>
+            <button id="btn-menu" type="button" class="hud-action-btn">MENU</button>
+          </div>
+        </header>
+
+        <section class="level-banner" aria-label="Level progress and tutorial">
+          <div class="level-banner-top">
+            <strong id="level-title" class="level-title">Level 1: Prediction Training</strong>
+            <span id="level-progress-text" class="level-progress-text">0 / 6 Waves • Target: 0/4 Safe</span>
+          </div>
+          <div class="level-progress-track" aria-hidden="true">
+            <div id="level-progress-fill" class="level-progress-fill" style="width: 0%"></div>
+          </div>
+          <p id="tutorial-text" class="tutorial-text">
+            Welcome to Prediction Training! Watch for a neon warning indicator and move to a safe lane.
+          </p>
+        </section>
+
+        <section class="hud-bar" aria-label="Game status overview">
+          <div class="hud-item">
+            <span class="hud-label">LEVEL</span>
+            <strong id="hud-level" class="hud-value">1</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">SCORE</span>
+            <strong id="hud-score" class="hud-value">0</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">LIVES</span>
+            <strong id="hud-hearts" class="hud-value hud-hearts" aria-label="3 lives remaining">
+              ❤️❤️❤️
+            </strong>
+            <span id="hud-lives" hidden>3</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">TIME</span>
+            <strong id="hud-time" class="hud-value">0.0s</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">SUCCESS</span>
+            <strong id="hud-predictions" class="hud-value">0/0</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">ACCURACY</span>
+            <strong id="hud-accuracy" class="hud-value">0%</strong>
+          </div>
+        </section>
+
+        <section class="track-stage">
+          <canvas
+            id="gameCanvas"
+            width="480"
+            height="640"
+            aria-label="Obstacle Prediction three-lane racing track"
+          ></canvas>
+        </section>
+
+        <section class="touch-controls" aria-label="Lane movement controls">
+          <button
+            id="btn-move-left"
+            type="button"
+            class="control-btn"
+            aria-label="Move car left"
+          >
+            &#9664; LEFT
+          </button>
+          <button
+            id="btn-move-right"
+            type="button"
+            class="control-btn"
+            aria-label="Move car right"
+          >
+            RIGHT &#9654;
+          </button>
+        </section>
+
+        <footer class="phase-legend" aria-label="Visual palette foundation">
+          <span class="legend-chip"><i class="swatch swatch-track"></i> 3-Lane Track</span>
+          <span class="legend-chip"><i class="swatch swatch-warning"></i> Neon Warning</span>
+          <span class="legend-chip"><i class="swatch swatch-hazard"></i> Hazard Contrast</span>
+        </footer>
+
+        <!-- PAUSE OVERLAY -->
+        <div
+          id="overlay-pause"
+          class="pause-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Game paused"
+          aria-hidden="true"
+          hidden
+        >
+          <div class="pause-card">
+            <p class="eyebrow">RACE INTERRUPTED</p>
+            <h2>GAME PAUSED</h2>
+            <p id="pause-level" class="campaign-status">Level 1 – Prediction Training</p>
+            <div class="sub-actions">
+              <button id="btn-pause-resume" type="button" class="menu-btn menu-btn-primary">
+                RESUME
+              </button>
+              <button id="btn-pause-restart" type="button" class="menu-btn">RESTART</button>
+              <button id="btn-pause-menu" type="button" class="menu-btn">MAIN MENU</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME OVER SCREEN -->
+      <section
+        id="screen-gameover"
+        class="screen sub-screen gameover-screen"
+        aria-label="Game over summary"
+        hidden
+      >
+        <header class="sub-header gameover-header">
+          <p class="eyebrow">OUT OF LIVES</p>
+          <h2 id="gameover-title">GAME OVER</h2>
+          <p id="gameover-subtitle" class="gameover-subtitle">YOU FAILED!</p>
+          <p id="gameover-level" class="campaign-status">Level 1 – Prediction Training</p>
+        </header>
+
+        <div class="victory-stats">
+          <div class="victory-stat-card gameover-stat-card">
+            <span class="hud-label">FINAL SCORE</span>
+            <strong id="gameover-score" class="victory-stat-value">0</strong>
+          </div>
+          <div class="victory-stat-card gameover-stat-card">
+            <span class="hud-label">COMPLETED PREDICTIONS</span>
+            <strong id="gameover-predictions" class="victory-stat-value">0/0</strong>
+          </div>
+          <div class="victory-stat-card gameover-stat-card">
+            <span class="hud-label">PREDICTION ACCURACY</span>
+            <strong id="gameover-accuracy" class="victory-stat-value">0%</strong>
+          </div>
+          <div class="victory-stat-card gameover-stat-card">
+            <span class="hud-label">TIME SURVIVED</span>
+            <strong id="gameover-time" class="victory-stat-value">0.0s</strong>
+          </div>
+        </div>
+
+        <div class="sub-actions">
+          <button id="btn-gameover-restart" type="button" class="menu-btn menu-btn-primary">
+            RESTART
+          </button>
+          <button id="btn-gameover-menu" type="button" class="menu-btn">MAIN MENU</button>
+        </div>
+      </section>
+
+      <!-- LEVEL / GAME VICTORY SCREEN -->
+      <section
+        id="screen-victory"
+        class="screen sub-screen victory-screen"
+        aria-label="Victory summary"
+        hidden
+      >
+        <header class="sub-header victory-header">
+          <p id="victory-eyebrow" class="eyebrow">CHAMPIONSHIP COMPLETE</p>
+          <h2 id="victory-message">GAME COMPLETED! CHAMPIONSHIP CLEARED!</h2>
+          <p id="victory-level" class="campaign-status">Level 5 – Final Prediction Challenge</p>
+        </header>
+
+        <div class="victory-stats">
+          <div class="victory-stat-card">
+            <span class="hud-label">SCORE EARNED</span>
+            <strong id="victory-score" class="victory-stat-value">0</strong>
+          </div>
+          <div class="victory-stat-card">
+            <span class="hud-label">PREDICTION ACCURACY</span>
+            <strong id="victory-accuracy" class="victory-stat-value">0%</strong>
+          </div>
+          <div class="victory-stat-card">
+            <span class="hud-label">COMPLETED PREDICTIONS</span>
+            <strong id="victory-predictions" class="victory-stat-value">0/0</strong>
+          </div>
+          <div class="victory-stat-card">
+            <span class="hud-label">COMPLETION TIME</span>
+            <strong id="victory-time" class="victory-stat-value">0.0s</strong>
+          </div>
+        </div>
+
+        <div class="sub-actions">
+          <button id="btn-victory-next" type="button" class="menu-btn menu-btn-primary">
+            NEXT LEVEL
+          </button>
+          <button id="btn-victory-restart" type="button" class="menu-btn">REPLAY LEVEL</button>
+          <button id="btn-victory-menu" type="button" class="menu-btn">MAIN MENU</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
