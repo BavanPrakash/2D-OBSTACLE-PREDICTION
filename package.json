@@ -1,7 +1,7 @@
 {
   "name": "obstacle-prediction",
   "version": "1.0.0",
-  "description": "Obstacle Prediction - 2D arcade racing and hazard prediction game (Phase 1 foundation)",
+  "description": "Obstacle Prediction - 2D arcade racing and hazard prediction game",
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js"
