@@ -1,6 +1,7 @@
 import { createTrackConfig } from "./lanes.js";
 import { createPlayer } from "./player.js";
 
+// Players start every run with 3 lives (displayed as heart icons in the HUD)
 export const STARTING_LIVES = 3;
 
 export const DEFAULT_SCORE_CONFIG = Object.freeze({
