@@ -61,6 +61,7 @@ const MUSIC_HARMONY_HZ = [
   130.81, 130.81, 164.81, 196.0, 110.0, 110.0, 164.81, 130.81,
   174.61, 174.61, 220.0, 174.61, 196.0, 196.0, 146.83, 196.0,
 ];
+// Step interval in milliseconds controlling the cruising melody tempo
 const MUSIC_STEP_MS = 190;
 
 function defaultCreateContext() {
