@@ -42,7 +42,7 @@ function fillRoundedRect(ctx, x, y, width, height, radius) {
  * @param {number} [options.width=PLAYER_WIDTH] Player car width.
  * @param {number} [options.height=PLAYER_HEIGHT] Player car height.
  * @param {number} [options.y] Optional vertical position override.
- * @param {number} [options.speed=DEFAULT_PLAYER_SPEED] Base movement speed for future phases.
+ * @param {number} [options.speed=DEFAULT_PLAYER_SPEED] Base movement speed in pixels per second.
  * @returns {object} Player state object.
  */
 export function createPlayer({
