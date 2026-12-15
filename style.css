@@ -1,6 +1,6 @@
 :root {
-  --bg-deep: #050811;
-  --bg-panel: #0d1324;
+  --bg-deep: #03060f;
+  --bg-panel: #0a1020;
   --bg-card: #121b30;
   --border-subtle: rgba(0, 229, 255, 0.25);
   --text-primary: #f4f7ff;
@@ -33,9 +33,8 @@ body {
   font-family: "Rajdhani", "Segoe UI", system-ui, -apple-system, sans-serif;
   color: var(--text-primary);
   background:
-    radial-gradient(circle at top center, rgba(0, 229, 255, 0.14), transparent 46%),
-    radial-gradient(circle at bottom center, rgba(255, 51, 102, 0.12), transparent 46%),
-    linear-gradient(180deg, #060a14 0%, var(--bg-deep) 100%);
+    radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.1), transparent 52%),
+    linear-gradient(180deg, #02040a 0%, #070e1f 50%, var(--bg-deep) 100%);
   -webkit-font-smoothing: antialiased;
 }
 
