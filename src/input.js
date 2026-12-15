@@ -1,3 +1,4 @@
+// Supported keyboard keys and physical key codes for lane steering
 const LEFT_KEYS = new Set(["ArrowLeft", "a", "A"]);
 const RIGHT_KEYS = new Set(["ArrowRight", "d", "D"]);
 const LEFT_CODES = new Set(["ArrowLeft", "KeyA"]);
