@@ -8,6 +8,7 @@ export const WARNING_TYPES = Object.freeze({
   SPECIAL_HAZARD: "special-hazard",
 });
 
+// Default countdown duration (in seconds) before a hidden obstacle reveals
 export const DEFAULT_WARNING_DURATION = 1.5;
 
 const SINGLE_LANE_TYPE_BY_INDEX = [
