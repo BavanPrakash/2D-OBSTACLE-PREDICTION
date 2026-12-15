@@ -6,6 +6,7 @@ import {
   resolveLaneIndex,
 } from "./lanes.js";
 
+// Tuning constants for crisp lane-change responsiveness and subtle car tilt
 export const LANE_SWITCH_SPEED_MULTIPLIER = 2.1;
 export const MAX_LANE_TILT_RADIANS = 0.11;
 
