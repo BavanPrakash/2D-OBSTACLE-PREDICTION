@@ -2,6 +2,7 @@ import { CANVAS_HEIGHT, CANVAS_WIDTH, LANE_COUNT } from "./canvas.js";
 
 export { LANE_COUNT };
 export const LANE_IDS = Object.freeze(["left", "center", "right"]);
+// Fraction of canvas width reserved for the three-lane highway surface
 export const DEFAULT_ROAD_WIDTH_RATIO = 0.7;
 export const DEFAULT_KERB_WIDTH = 10;
 
