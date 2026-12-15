@@ -14,6 +14,7 @@ import {
 
 export { getPredictionAccuracy };
 export const WRONG_LANE_SCORE_PENALTY = DEFAULT_SCORE_CONFIG.wrongLanePenalty;
+// Display lifetime in seconds for on-screen prediction and collision feedback banners
 export const FEEDBACK_DURATION_SECONDS = 1.1;
 
 export const FEEDBACK_STYLES = Object.freeze({
