@@ -1,6 +1,7 @@
 import { LEVEL_CATALOG, TOTAL_LEVELS } from "./progression.js";
 import { formatElapsedTime, getPredictionAccuracy } from "./systems.js";
 
+// Mutually exclusive top-level lifecycle states for the game state machine
 export const GAME_STATES = Object.freeze({
   MAIN_MENU: "main_menu",
   PLAYING: "playing",
