@@ -10,6 +10,7 @@ export const SCREENS = Object.freeze({
 
 const VALID_SCREENS = new Set(Object.values(SCREENS));
 
+// localStorage key used to persist sound, music, and visual effects toggles
 export const SETTINGS_STORAGE_KEY = "obstacle_prediction_settings_v1";
 
 /**
