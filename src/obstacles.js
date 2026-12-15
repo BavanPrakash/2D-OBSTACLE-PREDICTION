@@ -12,6 +12,7 @@ import {
   updateWarningIndicators,
 } from "./warnings.js";
 
+// Supported hazard types spawned after warning countdowns complete
 export const OBSTACLE_TYPES = Object.freeze({
   ROAD_BARRIER: "road-barrier",
   TRAFFIC_CONE: "traffic-cone",
