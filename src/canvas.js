@@ -36,7 +36,7 @@ export function setupCanvas(canvas, width = CANVAS_WIDTH, height = CANVAS_HEIGHT
 }
 
 /**
- * Renders the static Phase 1 three-lane racing track foundation.
+ * Renders the static three-lane racing track foundation.
  * @param {CanvasRenderingContext2D|object} ctx 2D canvas context.
  * @param {number} [width=CANVAS_WIDTH] Canvas width.
  * @param {number} [height=CANVAS_HEIGHT] Canvas height.
