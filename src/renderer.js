@@ -14,9 +14,10 @@ export const SCROLL_CYCLE_PX = 120;
 export const DEFAULT_SCROLL_SPEED = 220;
 
 export const ENVIRONMENT_THEME = {
-  vergeBg: "#0b1628",
-  vergeAccent: "#13293f",
-  vergeGrid: "rgba(56, 189, 248, 0.14)",
+  vergeBg: "#060b16",
+  vergeBgBottom: "#0a1324",
+  vergeAccent: "#0e1b30",
+  vergeGrid: "rgba(56, 189, 248, 0.16)",
   roadEdgeShade: "#121d36",
   roadAsphalt: "#1d2c4d",
   roadCenterSheen: "#263a66",
@@ -122,8 +123,16 @@ export function renderBackgroundScenery(
   const rightStart = roadX + roadWidth;
   const step = SCROLL_CYCLE_PX;
 
-  // Base dark circuit environment
-  ctx.fillStyle = theme.vergeBg;
+  // Clean, higher-contrast dark circuit background gradient
+  if (typeof ctx.createLinearGradient === "function" && theme.vergeBgBottom) {
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+    bgGrad.addColorStop(0, theme.vergeBg);
+    bgGrad.addColorStop(0.55, theme.vergeBgBottom);
+    bgGrad.addColorStop(1, theme.vergeBg);
+    ctx.fillStyle = bgGrad;
+  } else {
+    ctx.fillStyle = theme.vergeBg;
+  }
   ctx.fillRect(0, 0, width, height);
 
   // Subtle recessed shoulder bands adjacent to kerbs
