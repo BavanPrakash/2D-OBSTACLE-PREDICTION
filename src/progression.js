@@ -1,4 +1,5 @@
 export const TOTAL_LEVELS = 5;
+// localStorage key used to persist unlocked levels, completions, and best scores
 export const PROGRESSION_STORAGE_KEY = "obstacle_prediction_progress_v1";
 
 export const LEVEL_CATALOG = Object.freeze([
