@@ -178,6 +178,7 @@ export function emitVictoryEffects(fx, width = 480, height = 640) {
   }
 }
 
+// Compact expired effects in place to avoid per-frame array allocations
 function compactTimedList(items, deltaSeconds, advanceMotion = false) {
   let writeIdx = 0;
   for (let i = 0; i < items.length; i += 1) {
