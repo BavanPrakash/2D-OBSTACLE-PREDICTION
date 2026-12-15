@@ -487,11 +487,22 @@ body {
   transform: translateY(0) scale(0.98);
 }
 
+#btn-play,
+#btn-levels-play,
 .menu-btn-primary {
-  border-color: var(--neon-cyan);
-  background: linear-gradient(180deg, #00b8e6, #0077b6);
-  color: #050811;
-  box-shadow: 0 0 20px rgba(0, 229, 255, 0.28);
+  border-color: #9bf6ff;
+  background: linear-gradient(180deg, #6bf0ff, #1cd4ff);
+  color: #020611;
+  box-shadow: 0 0 22px rgba(0, 229, 255, 0.36);
+}
+
+#btn-play:hover:not(:disabled),
+#btn-levels-play:hover:not(:disabled),
+.menu-btn-primary:hover:not(:disabled) {
+  border-color: #c8fbff;
+  background: linear-gradient(180deg, #8cf5ff, #3ee0ff);
+  color: #020611;
+  box-shadow: 0 8px 26px rgba(0, 229, 255, 0.45);
 }
 
 .menu-btn-sound {
