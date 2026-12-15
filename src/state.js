@@ -1,5 +1,5 @@
 /**
- * Creates a fresh initial game state for Phase 1.
+ * Creates a fresh initial game state for a new run.
  * @returns {object} Initial game state object.
  */
 export function createInitialGameState() {
