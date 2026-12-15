@@ -97,6 +97,9 @@ import {
 
 export { createInitialGameState };
 
+/**
+ * Scales the canvas element and 2D context to fit the active viewport cleanly.
+ */
 function fitCanvasToViewport(canvas, ctx, logicalWidth, logicalHeight) {
   if (typeof window === "undefined") {
     return;
